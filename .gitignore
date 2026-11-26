@@ -1,0 +1,32 @@
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Entornos virtuales de Python
+venv/
+.venv/
+
+# Cache de Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Base de datos local
+*.sqlite3
+
+# Archivos temporales de Django
+*.log
+media/
+
+# Dependencias de React
+node_modules/
+dist/
+
+# Configuración local del editor
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

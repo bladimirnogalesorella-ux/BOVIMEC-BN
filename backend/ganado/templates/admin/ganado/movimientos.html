@@ -1,0 +1,215 @@
+
+{% extends "admin/base_site.html" %}
+
+{% block title %}
+Movimientos de ganado | BoviMec
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Inicio</a>
+    &rsaquo;
+    <a href="{% url 'admin:app_list' app_label='ganado' %}">
+        Ganado
+    </a>
+    &rsaquo; Movimientos de ganado
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div id="content-main">
+
+    <h1>Gestión de movimientos de ganado</h1>
+
+    <p>
+        Sistema BoviMec - Administración de la finca ganadera.
+    </p>
+
+    <!-- FORMULARIO DE INGRESO -->
+
+    <div class="module">
+
+        <h2>Ingreso de ganado a un lote</h2>
+
+        <p>
+            Seleccione un animal sin lote y un lote activo
+            para registrar su ingreso.
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="operacion"
+                value="ingreso"
+            >
+
+            {{ form.non_field_errors }}
+
+            <fieldset class="module aligned">
+
+                {% for field in form %}
+
+                <div class="form-row">
+
+                    {{ field.errors }}
+
+                    <div>
+                        {{ field.label_tag }}
+                        {{ field }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </fieldset>
+
+            <div class="submit-row">
+                <input
+                    type="submit"
+                    value="Registrar ingreso"
+                    class="default"
+                >
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- FORMULARIO DE TRASLADO -->
+
+    <div class="module" style="margin-top: 30px;">
+
+        <h2>Traslado de ganado entre lotes</h2>
+
+        <p>
+            Seleccione un animal que ya pertenece a un lote
+            y elija un lote activo diferente como destino.
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="operacion"
+                value="traslado"
+            >
+
+            {{ formulario_traslado.non_field_errors }}
+
+            <fieldset class="module aligned">
+
+                {% for field in formulario_traslado %}
+
+                <div class="form-row">
+
+                    {{ field.errors }}
+
+                    <div>
+                        {{ field.label_tag }}
+                        {{ field }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </fieldset>
+
+            <div class="submit-row">
+                <input
+                    type="submit"
+                    value="Registrar traslado"
+                    class="default"
+                >
+            </div>
+
+        </form>
+
+    </div>
+
+<!-- FORMULARIO DE SALIDA -->
+
+<div class="module" style="margin-top: 30px;">
+
+    <h2>Salida de ganado de un lote</h2>
+
+    <p>
+        Seleccione el animal que desea retirar de su lote
+        e indique el motivo de la salida.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="operacion"
+            value="salida"
+        >
+
+        {{ formulario_salida.non_field_errors }}
+
+        <fieldset class="module aligned">
+
+            {% for field in formulario_salida %}
+
+            <div class="form-row">
+
+                {{ field.errors }}
+
+                <div>
+                    {{ field.label_tag }}
+                    {{ field }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </fieldset>
+
+        <div class="submit-row">
+
+            <input
+                type="submit"
+                value="Registrar salida"
+                class="default"
+             
+            >
+
+        </div>
+
+    </form>
+
+</div>
+
+    <!-- INFORMACION ADICIONAL -->
+
+    <div class="module" style="margin-top: 30px;">
+
+        <h2>Historial de movimientos</h2>
+
+        <p>
+            Los ingresos y traslados se registran
+            automáticamente en el historial de BoviMec.
+        </p>
+
+        <p>
+            <a href="{% url 'admin:ganado_movimientolote_changelist' %}">
+                Consultar historial de movimientos
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

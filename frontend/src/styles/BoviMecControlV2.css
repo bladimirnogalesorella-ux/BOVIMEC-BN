@@ -1,0 +1,311 @@
+
+/*
+  BOVIMEC-V2
+  Diseño de navegación y control por lote.
+
+  No reemplaza componentes React.
+  No modifica datos ni operaciones GraphQL.
+*/
+
+/* ==========================================
+   ENCABEZADO DEL LOTE
+========================================== */
+
+header.sticky:has(a[aria-label="Volver al inicio"]) {
+  min-height: 88px;
+  padding: 18px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: none;
+}
+
+header.sticky:has(a[aria-label="Volver al inicio"]) h1 {
+  color: #23252a;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+header.sticky:has(a[aria-label="Volver al inicio"]) > span {
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   PESTAÑAS DE CONTROL
+========================================== */
+
+nav[aria-label="Secciones de control"] {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-height: 77px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #ffffff;
+  border-bottom: 2px solid #dededb;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+nav[aria-label="Secciones de control"]::-webkit-scrollbar {
+  display: none;
+}
+
+nav[aria-label="Secciones de control"] > button {
+  flex: 0 0 auto;
+  min-width: 142px;
+  min-height: 77px;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #9ba0a6;
+  background: #ffffff;
+  border-bottom-width: 4px;
+  border-bottom-style: solid;
+  border-bottom-color: transparent;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+
+nav[aria-label="Secciones de control"] > button:hover {
+  color: #168fcb;
+}
+
+nav[aria-label="Secciones de control"]
+  > button[class*="border-amber-500"] {
+  color: #168fcb;
+  border-bottom-color: #168fcb;
+  font-weight: 700;
+}
+
+/* ==========================================
+   INDICADORES DEL LOTE
+========================================== */
+
+nav[aria-label="Secciones de control"] + section {
+  background: #ffffff;
+  padding: 6px 8px 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child
+  > div {
+  min-width: 0;
+  min-height: 55px;
+  padding: 6px 3px;
+  background: #ffffff;
+  border: 0;
+  border-right: 1px solid #e2e4e8;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child
+  > div:last-child {
+  border-right: 0;
+}
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child
+  > div
+  > p:first-child {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child
+  > div
+  > p:nth-child(2) {
+  margin: 0;
+  color: #a0a4a9;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+/* Distribución visual similar a la referencia */
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child
+  > div:nth-child(1) {
+  order: 4;
+}
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child
+  > div:nth-child(2) {
+  order: 1;
+}
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child
+  > div:nth-child(3) {
+  order: 2;
+}
+
+nav[aria-label="Secciones de control"]
+  + section
+  > div:first-child
+  > div:nth-child(4) {
+  order: 3;
+}
+
+/* ==========================================
+   NAVEGACIÓN INFERIOR
+========================================== */
+
+nav[aria-label="Menú principal del lote"] {
+  position: fixed;
+  z-index: 30;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  min-height: 82px;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  box-shadow: 0 -3px 10px rgb(0 0 0 / 4%);
+}
+
+nav[aria-label="Menú principal del lote"] > button {
+  position: relative;
+  min-width: 0;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 2px;
+  font-size: 11px;
+  background: transparent;
+  border: 0;
+}
+
+nav[aria-label="Menú principal del lote"] > button svg {
+  width: 25px;
+  height: 25px;
+}
+
+nav[aria-label="Menú principal del lote"] > button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+nav[aria-label="Menú principal del lote"]
+  > button:has(> span.font-bold)::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* ==========================================
+   ENFOQUE Y ACCESIBILIDAD
+========================================== */
+
+nav[aria-label="Secciones de control"]
+  button:focus-visible,
+nav[aria-label="Menú principal del lote"]
+  button:focus-visible {
+  outline: 2px solid #178ed0;
+  outline-offset: -3px;
+}
+
+/* ==========================================
+   ADAPTACIÓN A CELULARES
+========================================== */
+
+@media (max-width: 480px) {
+  header.sticky:has(a[aria-label="Volver al inicio"]) {
+    min-height: 82px;
+    gap: 13px;
+    padding: 16px 19px;
+  }
+
+  header.sticky:has(a[aria-label="Volver al inicio"]) h1 {
+    font-size: 21px;
+  }
+
+  nav[aria-label="Secciones de control"] > button {
+    min-width: 137px;
+    padding: 17px 12px;
+    font-size: 14px;
+  }
+
+  nav[aria-label="Secciones de control"]
+    + section
+    > div:first-child
+    > div
+    > p:first-child {
+    font-size: 17px;
+  }
+
+  nav[aria-label="Menú principal del lote"] {
+    min-height: 78px;
+  }
+}
+
+/* ==========================================
+   PANTALLAS DE ESCRITORIO
+========================================== */
+
+@media (min-width: 900px) {
+  nav[aria-label="Secciones de control"] {
+    justify-content: center;
+  }
+
+  nav[aria-label="Secciones de control"] > button {
+    min-width: 165px;
+  }
+
+  nav[aria-label="Menú principal del lote"] {
+    max-width: 900px;
+    left: 50%;
+    right: auto;
+    width: 100%;
+    transform: translateX(-50%);
+    border-radius: 20px 20px 0 0;
+  }
+}
